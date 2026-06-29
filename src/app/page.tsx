@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { CanvasWrapper } from '@/components/3d/CanvasWrapper';
+import Link from 'next/link';
 
 export default function Home() {
   return (
@@ -36,9 +37,11 @@ export default function Home() {
             <button className="px-8 py-4 bg-dish-green text-white font-semibold rounded-full hover:bg-dish-green-light transition-all shadow-md hover:shadow-lg transform hover:-translate-y-1">
               Start Cooking Now
             </button>
-            <button className="px-8 py-4 bg-white text-dish-green border-2 border-dish-green font-semibold rounded-full hover:bg-gray-50 transition-all shadow-sm">
-              Explore Recipes
-            </button>
+            <Link href="/recipes">
+              <button className="px-8 py-4 bg-white text-dish-green border-2 border-dish-green font-semibold rounded-full hover:bg-gray-50 transition-all shadow-sm">
+                Explore Recipes
+              </button>
+            </Link>
           </div>
         </div>
 
