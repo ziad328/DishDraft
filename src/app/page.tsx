@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Search, Utensils, Calendar, ShoppingCart, Info, Store } from 'lucide-react';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { Canvas } from '@react-three/fiber';
 
 const KitchenBot = dynamic(() => import('@/components/3d/KitchenBot').then(mod => mod.KitchenBot), {
   ssr: false,
@@ -54,7 +55,11 @@ export default function Dashboard() {
           {/* 3D Hero Widget */}
           <div className="md:col-span-8 bg-card rounded-3xl overflow-hidden border border-border shadow-sm relative group flex flex-col justify-end p-8 min-h-75">
             <div className="absolute inset-0 z-0 opacity-80 pointer-events-none">
-              <KitchenBot />
+              <Canvas camera={{ position: [0, 0, 10], fov: 50 }}>
+                <ambientLight intensity={0.5} />
+                <directionalLight position={[10, 10, 5]} intensity={1} />
+                <KitchenBot />
+              </Canvas>
             </div>
             <div className="relative z-10 bg-background/80 backdrop-blur-md p-6 rounded-2xl border border-border max-w-sm">
               <h2 className="text-2xl font-bold mb-2">Pantry Chef is ready.</h2>
