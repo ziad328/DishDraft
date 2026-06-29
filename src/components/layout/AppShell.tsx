@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Home, ChefHat, Calendar, ShoppingCart, Store } from 'lucide-react';
 
 const NAV_ITEMS = [
-  { name: 'Dashboard', href: '/', icon: Home },
+  { name: 'Dashboard', href: '/dashboard', icon: Home },
   { name: 'Recipes', href: '/recipes', icon: ChefHat },
   { name: 'Meal Plan', href: '/meal-planner', icon: Calendar },
   { name: 'Grocery', href: '/grocery', icon: ShoppingCart },
@@ -19,7 +19,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex flex-col md:flex-row min-h-screen bg-background">
       
       {/* Desktop Sidebar (hidden on mobile) */}
-      <aside className="hidden md:flex flex-col w-64 bg-card border-r border-border h-screen sticky top-0 p-6 z-50">
+      <aside className="hidden md:flex flex-col w-56 bg-card border-r border-border h-screen sticky top-0 p-6 z-50">
         <Link href="/">
           <div className="text-3xl font-extrabold tracking-tighter text-foreground mb-12">
             Dish<span className="text-dish-green-light">Draft</span>
