@@ -1,0 +1,11 @@
+Model Information:
+* title:	Kitchen Bot - Kirby: Return to Dreamland
+* source:	https://sketchfab.com/3d-models/kitchen-bot-kirby-return-to-dreamland-099b220b872048baa8f8dad2e2782649
+* author:	Derek Hoffmann (https://sketchfab.com/DerekHoffmann)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Kitchen Bot - Kirby: Return to Dreamland" (https://sketchfab.com/3d-models/kitchen-bot-kirby-return-to-dreamland-099b220b872048baa8f8dad2e2782649) by Derek Hoffmann (https://sketchfab.com/DerekHoffmann) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
