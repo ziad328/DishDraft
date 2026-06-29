@@ -1,73 +1,144 @@
-import { Suspense } from 'react';
-import { CanvasWrapper } from '@/components/3d/CanvasWrapper';
+'use client';
+
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { Search, Utensils, Calendar, ShoppingCart, Info, Store } from 'lucide-react';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
-export default function Home() {
+const KitchenBot = dynamic(() => import('@/components/3d/KitchenBot').then(mod => mod.KitchenBot), {
+  ssr: false,
+  loading: () => <div className="w-full h-full bg-muted animate-pulse rounded-3xl"></div>
+});
+
+export default function Dashboard() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const router = useRouter();
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      // For now, redirect to recipes search.
+      router.push(`/recipes`);
+    }
+  };
+
   return (
-    <main className="min-h-screen bg-background overflow-hidden relative font-sans">
-
-      {/* Navigation (Placeholder) */}
-      <nav className="absolute top-0 left-0 w-full p-6 flex justify-between items-center z-50">
-        <div className="text-2xl font-bold tracking-tighter text-foreground">
-          Dish<span className="text-dish-green-light">Draft</span>
-        </div>
-        <div className="flex gap-6 items-center flex-wrap justify-end">
-          <Link href="/grocery" className="font-medium text-foreground/80 hover:text-dish-green transition-colors text-sm">
-            Grocery
-          </Link>
-          <Link href="/restaurants" className="font-medium text-foreground/80 hover:text-dish-green transition-colors text-sm">
-            Restaurants
-          </Link>
-          <Link href="/meal-planner" className="font-medium text-foreground/80 hover:text-dish-green transition-colors text-sm">
-            Meal Planner
-          </Link>
-          <button className="px-5 py-2 font-medium text-foreground hover:text-dish-green-light transition-colors">
-            Log In
-          </button>
-          <button className="px-5 py-2 font-medium bg-dish-green text-white rounded-full hover:bg-dish-green-light transition-colors shadow-sm">
-            Get Started
-          </button>
-        </div>
-      </nav>
-
-      <div className="max-w-7xl mx-auto px-6 h-screen flex flex-col lg:flex-row items-center relative z-10">
-
-        {/* Left Content */}
-        <div className="w-full lg:w-1/2 pt-32 lg:pt-0 z-20 flex flex-col justify-center text-center lg:text-left">
-          <h1 className="text-5xl lg:text-7xl font-extrabold text-foreground leading-tight tracking-tight mb-6">
-            Master Your <br />
-            <span className="text-dish-green-light">Pantry.</span>
-          </h1>
-          <p className="text-lg lg:text-xl text-foreground opacity-80 mb-10 max-w-lg mx-auto lg:mx-0 leading-relaxed">
-            Discover recipes, track nutrition, and plan meals automatically based on what you already have in your kitchen.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-            <Link href="/nutrition">
-              <button className="px-8 py-4 bg-dish-green text-white font-semibold rounded-full hover:bg-dish-green-light transition-all shadow-md hover:shadow-lg transform hover:-translate-y-1">
-                Start Cooking Now
-              </button>
-            </Link>
-            <Link href="/recipes">
-              <button className="px-8 py-4 bg-white text-dish-green border-2 border-dish-green font-semibold rounded-full hover:bg-gray-50 transition-all shadow-sm">
-                Explore Recipes
-              </button>
-            </Link>
+    <div className="min-h-screen bg-background text-foreground p-6 md:p-8 font-sans">
+      <div className="max-w-6xl mx-auto space-y-6">
+        
+        {/* Header / Command Search */}
+        <header className="flex flex-col md:flex-row gap-6 items-center justify-between mb-8">
+          <div>
+            <h1 className="text-3xl font-extrabold tracking-tight">Good morning, Chef! 🧑‍🍳</h1>
+            <p className="text-foreground/60">What are we cooking today?</p>
           </div>
-        </div>
+          
+          <form onSubmit={handleSearch} className="w-full md:w-96 relative">
+            <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+              <Search className="h-5 w-5 text-foreground/40" />
+            </div>
+            <input 
+              type="text" 
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search recipes, ingredients..."
+              className="w-full pl-12 pr-4 py-3 bg-card border border-border rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-dish-green transition-all"
+            />
+          </form>
+        </header>
 
-        {/* Right 3D Canvas */}
-        <div className="w-full lg:w-1/2 h-[50vh] lg:h-full relative mt-12 lg:mt-0">
-          <div className="absolute inset-0 pointer-events-none bg-linear-to-r from-background to-transparent w-32 z-10 hidden lg:block" />
-          <CanvasWrapper />
-        </div>
+        {/* Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[minmax(180px,auto)]">
+          
+          {/* 3D Hero Widget */}
+          <div className="md:col-span-8 bg-card rounded-3xl overflow-hidden border border-border shadow-sm relative group flex flex-col justify-end p-8 min-h-75">
+            <div className="absolute inset-0 z-0 opacity-80 pointer-events-none">
+              <KitchenBot />
+            </div>
+            <div className="relative z-10 bg-background/80 backdrop-blur-md p-6 rounded-2xl border border-border max-w-sm">
+              <h2 className="text-2xl font-bold mb-2">Pantry Chef is ready.</h2>
+              <p className="text-foreground/70 text-sm mb-4">
+                Tell me what ingredients you have, and I'll find the perfect recipe.
+              </p>
+              <Link href="/recipes">
+                <button className="px-5 py-2.5 bg-dish-green text-white font-medium rounded-full shadow-md hover:bg-dish-green-light transition-all flex items-center gap-2">
+                  <Utensils size={18} />
+                  Explore Recipes
+                </button>
+              </Link>
+            </div>
+          </div>
 
+          {/* Macro Guesser Widget */}
+          <Link href="/nutrition" className="md:col-span-4 bg-amber-50 rounded-3xl border border-amber-100 shadow-sm p-8 hover:shadow-md transition-all flex flex-col justify-between group">
+            <div className="flex justify-between items-start mb-4">
+              <div className="bg-amber-100 text-amber-800 p-3 rounded-2xl">
+                <Info size={24} />
+              </div>
+              <div className="text-amber-800/50 group-hover:translate-x-1 transition-transform">
+                &rarr;
+              </div>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-amber-900 mb-2">Macro Guesser</h3>
+              <p className="text-amber-800/80 text-sm">
+                Type any dish name to instantly estimate calories, protein, carbs, and fat.
+              </p>
+            </div>
+          </Link>
+
+          {/* Meal Planner Widget */}
+          <Link href="/meal-planner" className="md:col-span-4 bg-card rounded-3xl border border-border shadow-sm p-8 hover:border-dish-green transition-all group flex flex-col justify-between">
+            <div className="flex justify-between items-start mb-4">
+              <div className="bg-dish-green/10 text-dish-green p-3 rounded-2xl">
+                <Calendar size={24} />
+              </div>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold mb-2">Daily Meal Plan</h3>
+              <p className="text-foreground/60 text-sm mb-4">
+                Generate a 3-meal plan instantly tailored to your diet.
+              </p>
+              <div className="flex gap-2">
+                <span className="text-[10px] font-bold px-2 py-1 bg-muted rounded uppercase text-foreground/50">2000 kcal</span>
+                <span className="text-[10px] font-bold px-2 py-1 bg-muted rounded uppercase text-foreground/50">Vegetarian</span>
+              </div>
+            </div>
+          </Link>
+
+          {/* Grocery Widget */}
+          <Link href="/grocery" className="md:col-span-4 bg-card rounded-3xl border border-border shadow-sm p-8 hover:border-dish-green transition-all group flex flex-col justify-between">
+             <div className="flex justify-between items-start mb-4">
+              <div className="bg-blue-50 text-blue-500 p-3 rounded-2xl">
+                <ShoppingCart size={24} />
+              </div>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold mb-2">Grocery Finder</h3>
+              <p className="text-foreground/60 text-sm">
+                Search thousands of packaged foods and grocery items.
+              </p>
+            </div>
+          </Link>
+
+          {/* Restaurants Widget */}
+          <Link href="/restaurants" className="md:col-span-4 bg-card rounded-3xl border border-border shadow-sm p-8 hover:border-dish-green transition-all group flex flex-col justify-between">
+             <div className="flex justify-between items-start mb-4">
+              <div className="bg-rose-50 text-rose-500 p-3 rounded-2xl">
+                <Store size={24} />
+              </div>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold mb-2">Restaurant Menus</h3>
+              <p className="text-foreground/60 text-sm">
+                Find dishes and nutrition info from top restaurant chains.
+              </p>
+            </div>
+          </Link>
+
+        </div>
       </div>
-
-      {/* Decorative background blobs */}
-      <div className="absolute top-[-10%] right-[-5%] w-96 h-96 bg-dish-green-light rounded-full mix-blend-multiply filter blur-[100px] opacity-20 pointer-events-none"></div>
-      <div className="absolute bottom-[-10%] left-[-5%] w-96 h-96 bg-dish-green rounded-full mix-blend-multiply filter blur-[100px] opacity-10 pointer-events-none"></div>
-
-    </main>
+    </div>
   );
 }
