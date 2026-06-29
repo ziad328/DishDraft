@@ -11,7 +11,10 @@ export default function Home() {
         <div className="text-2xl font-bold tracking-tighter text-foreground">
           Dish<span className="text-dish-green-light">Draft</span>
         </div>
-        <div className="flex gap-4">
+        <div className="flex gap-6 items-center">
+          <Link href="/meal-planner" className="font-medium text-foreground/80 hover:text-dish-green transition-colors text-sm">
+            Meal Planner
+          </Link>
           <button className="px-5 py-2 font-medium text-foreground hover:text-dish-green-light transition-colors">
             Log In
           </button>
