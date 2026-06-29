@@ -65,33 +65,35 @@ export default function RecipesPage() {
         {data && data.results && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {data.results.map((recipe) => (
-              <div key={recipe.id} className="bg-card text-card-foreground rounded-3xl overflow-hidden border border-border shadow-sm hover:shadow-md transition-shadow group">
-                <div className="relative h-48 overflow-hidden bg-muted">
-                  {/* Note: In a real app we'd use next/image with configured domains, but img is fine for this POC */}
-                  <img
-                    src={recipe.image}
-                    alt={recipe.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
+              <Link key={recipe.id} href={`/recipes/${recipe.id}`}>
+                <div className="bg-card text-card-foreground rounded-3xl overflow-hidden border border-border shadow-sm hover:shadow-md transition-shadow group h-full cursor-pointer">
+                  <div className="relative h-48 overflow-hidden bg-muted">
+                    {/* Note: In a real app we'd use next/image with configured domains, but img is fine for this POC */}
+                    <img
+                      src={recipe.image}
+                      alt={recipe.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-bold text-lg mb-2 line-clamp-2" title={recipe.title}>
+                      {recipe.title}
+                    </h3>
+                    
+                    {recipe.nutrition && recipe.nutrition.nutrients && (
+                      <div className="flex flex-wrap gap-2 mt-4">
+                        {recipe.nutrition.nutrients
+                          .filter(n => ['Calories', 'Protein', 'Carbohydrates'].includes(n.name))
+                          .map(n => (
+                            <span key={n.name} className="px-2 py-1 bg-muted rounded-md text-xs font-medium">
+                              {n.amount}{n.unit} {n.name.substring(0, 4)}
+                            </span>
+                          ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
-                <div className="p-6">
-                  <h3 className="font-bold text-lg mb-2 line-clamp-2" title={recipe.title}>
-                    {recipe.title}
-                  </h3>
-                  
-                  {recipe.nutrition && recipe.nutrition.nutrients && (
-                    <div className="flex flex-wrap gap-2 mt-4">
-                      {recipe.nutrition.nutrients
-                        .filter(n => ['Calories', 'Protein', 'Carbohydrates'].includes(n.name))
-                        .map(n => (
-                          <span key={n.name} className="px-2 py-1 bg-muted rounded-md text-xs font-medium">
-                            {n.amount}{n.unit} {n.name.substring(0, 4)}
-                          </span>
-                        ))}
-                    </div>
-                  )}
-                </div>
-              </div>
+              </Link>
             ))}
             
             {data.results.length === 0 && (

@@ -86,3 +86,41 @@ export function useRecipeDetails(id: string | number | null) {
     enabled: Boolean(id),
   });
 }
+
+// Hook to get recipe nutrition widget (HTML)
+export function useRecipeNutritionWidget(id: string | number | null) {
+  return useQuery({
+    queryKey: ['recipes', 'nutritionWidget', id],
+    queryFn: async (): Promise<string> => {
+      const res = await fetch(`/api/recipes/${id}/nutritionWidget`);
+      if (!res.ok) {
+        throw new Error('Failed to fetch nutrition widget');
+      }
+      return res.text();
+    },
+    enabled: Boolean(id),
+  });
+}
+
+export interface GuessNutritionResponse {
+  recipesUsed: number;
+  calories: { value: number; unit: string };
+  fat: { value: number; unit: string };
+  protein: { value: number; unit: string };
+  carbs: { value: number; unit: string };
+}
+
+// Hook to guess nutrition by dish name
+export function useGuessNutrition(title: string) {
+  return useQuery({
+    queryKey: ['recipes', 'guessNutrition', title],
+    queryFn: async (): Promise<GuessNutritionResponse> => {
+      const res = await fetch(`/api/recipes/guessNutrition?title=${encodeURIComponent(title)}`);
+      if (!res.ok) {
+        throw new Error('Failed to guess nutrition');
+      }
+      return res.json();
+    },
+    enabled: Boolean(title),
+  });
+}

@@ -34,9 +34,11 @@ export default function Home() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-            <button className="px-8 py-4 bg-dish-green text-white font-semibold rounded-full hover:bg-dish-green-light transition-all shadow-md hover:shadow-lg transform hover:-translate-y-1">
-              Start Cooking Now
-            </button>
+            <Link href="/nutrition">
+              <button className="px-8 py-4 bg-dish-green text-white font-semibold rounded-full hover:bg-dish-green-light transition-all shadow-md hover:shadow-lg transform hover:-translate-y-1">
+                Start Cooking Now
+              </button>
+            </Link>
             <Link href="/recipes">
               <button className="px-8 py-4 bg-white text-dish-green border-2 border-dish-green font-semibold rounded-full hover:bg-gray-50 transition-all shadow-sm">
                 Explore Recipes
