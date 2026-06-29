@@ -53,37 +53,45 @@ export default function MealPlannerPage() {
               
               <form onSubmit={handleGenerate} className="space-y-6">
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-foreground/80">Target Calories (per day)</label>
+                  <div className="flex justify-between items-center mb-2">
+                    <label className="text-sm font-semibold text-foreground/80">Target Calories</label>
+                    <span className="font-black text-dish-green">{targetCalories} kcal</span>
+                  </div>
                   <input
-                    type="number"
-                    min="500"
-                    max="10000"
+                    type="range"
+                    min="1000"
+                    max="5000"
+                    step="50"
                     value={targetCalories}
                     onChange={(e) => {
                       setTargetCalories(e.target.value);
-                      setShouldGenerate(false); // Reset so they have to click generate again
+                      setShouldGenerate(false);
                     }}
-                    className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-dish-green transition-all"
+                    className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer accent-dish-green"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold mb-2 text-foreground/80">Diet (Optional)</label>
-                  <select
-                    value={diet}
-                    onChange={(e) => {
-                      setDiet(e.target.value);
-                      setShouldGenerate(false);
-                    }}
-                    className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-dish-green transition-all appearance-none"
-                  >
-                    <option value="">Anything</option>
-                    <option value="vegetarian">Vegetarian</option>
-                    <option value="vegan">Vegan</option>
-                    <option value="paleo">Paleo</option>
-                    <option value="ketogenic">Keto</option>
-                    <option value="gluten free">Gluten Free</option>
-                  </select>
+                  <label className="block text-sm font-semibold mb-3 text-foreground/80">Diet (Optional)</label>
+                  <div className="flex flex-wrap gap-2">
+                    {[{value: '', label: 'Anything'}, {value: 'vegetarian', label: 'Vegetarian'}, {value: 'vegan', label: 'Vegan'}, {value: 'paleo', label: 'Paleo'}, {value: 'ketogenic', label: 'Keto'}, {value: 'gluten free', label: 'Gluten Free'}].map((d) => (
+                      <button
+                        key={d.label}
+                        type="button"
+                        onClick={() => {
+                          setDiet(d.value);
+                          setShouldGenerate(false);
+                        }}
+                        className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
+                          diet === d.value 
+                          ? 'bg-dish-green text-white shadow-md' 
+                          : 'bg-muted text-foreground/70 hover:bg-border'
+                        }`}
+                      >
+                        {d.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
                 <button
@@ -124,22 +132,19 @@ export default function MealPlannerPage() {
               <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 space-y-8">
                 
                 {/* Macros Summary */}
-                <div className="bg-muted border border-border rounded-3xl p-6 flex justify-around items-center text-center shadow-sm">
+                <div className="bg-muted border border-border rounded-3xl p-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center shadow-sm">
                   <div>
-                    <div className="text-xs font-bold text-foreground/50 uppercase tracking-widest mb-1">Total Calories</div>
+                    <div className="text-xs font-bold text-foreground/50 uppercase tracking-widest mb-1">Calories</div>
                     <div className="text-3xl font-black text-dish-green">{mealPlan.nutrients.calories}</div>
                   </div>
-                  <div className="w-px h-12 bg-border"></div>
                   <div>
                     <div className="text-xs font-bold text-foreground/50 uppercase tracking-widest mb-1">Protein</div>
                     <div className="text-3xl font-black">{mealPlan.nutrients.protein}g</div>
                   </div>
-                  <div className="w-px h-12 bg-border"></div>
                   <div>
                     <div className="text-xs font-bold text-foreground/50 uppercase tracking-widest mb-1">Carbs</div>
                     <div className="text-3xl font-black">{mealPlan.nutrients.carbohydrates}g</div>
                   </div>
-                  <div className="w-px h-12 bg-border"></div>
                   <div>
                     <div className="text-xs font-bold text-foreground/50 uppercase tracking-widest mb-1">Fat</div>
                     <div className="text-3xl font-black">{mealPlan.nutrients.fat}g</div>

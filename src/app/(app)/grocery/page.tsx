@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 export default function GroceryPage() {
   const [searchTerm, setSearchTerm] = useState('');
-  const [query, setQuery] = useState('cereal');
+  const [query, setQuery] = useState('');
 
   const { data, isLoading, isError, error } = useGrocerySearch(query);
 
@@ -61,7 +61,26 @@ export default function GroceryPage() {
           </div>
         )}
 
-        {data && data.products && (
+        {!query && !isLoading && (
+          <div className="flex flex-col items-center justify-center text-center py-20 bg-card rounded-3xl border border-border shadow-sm">
+            <div className="text-6xl mb-6">🛒</div>
+            <h2 className="text-2xl font-bold mb-2">Your Cart is Empty</h2>
+            <p className="text-foreground/70 max-w-md mb-8">Search for any packaged food or grocery item above, or try one of these quick suggestions:</p>
+            <div className="flex flex-wrap justify-center gap-3">
+              {['Milk', 'Eggs', 'Bread', 'Pasta', 'Cheese'].map(item => (
+                <button
+                  key={item}
+                  onClick={() => { setSearchTerm(item); setQuery(item); }}
+                  className="px-6 py-3 bg-muted hover:bg-dish-green hover:text-white rounded-full font-medium transition-colors"
+                >
+                  + {item}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {query && data && data.products && (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
             {data.products.map((product) => (
               <div key={product.id} className="bg-card text-card-foreground rounded-3xl overflow-hidden border border-border shadow-sm hover:shadow-md transition-shadow group flex flex-col">

@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 export default function RestaurantsPage() {
   const [searchTerm, setSearchTerm] = useState('');
-  const [query, setQuery] = useState('burger');
+  const [query, setQuery] = useState('');
 
   const { data, isLoading, isError, error } = useRestaurantSearch(query);
 
@@ -48,6 +48,25 @@ export default function RestaurantsPage() {
           </button>
         </form>
 
+        {!query && !isLoading && (
+          <div className="flex flex-col items-center justify-center text-center py-20 bg-card rounded-3xl border border-border shadow-sm">
+            <div className="text-6xl mb-6">🏪</div>
+            <h2 className="text-2xl font-bold mb-2">Find Restaurant Menus</h2>
+            <p className="text-foreground/70 max-w-md mb-8">Search for any fast food or restaurant chain dish, or try a quick suggestion:</p>
+            <div className="flex flex-wrap justify-center gap-3">
+              {['Starbucks', 'McDonalds', 'Taco Bell', 'Chipotle', 'Burger King'].map(item => (
+                <button
+                  key={item}
+                  onClick={() => { setSearchTerm(item); setQuery(item); }}
+                  className="px-6 py-3 bg-muted hover:bg-dish-green hover:text-white rounded-full font-medium transition-colors"
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {isLoading && (
           <div className="flex justify-center items-center py-20">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-dish-green"></div>
@@ -61,7 +80,7 @@ export default function RestaurantsPage() {
           </div>
         )}
 
-        {data && data.menuItems && (
+        {query && data && data.menuItems && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {data.menuItems.map((item) => (
               <div key={item.id} className="bg-card text-card-foreground rounded-3xl overflow-hidden border border-border shadow-sm hover:shadow-md transition-shadow group flex flex-col">
@@ -73,18 +92,18 @@ export default function RestaurantsPage() {
                   />
                 </div>
                 <div className="p-6 flex-1 flex flex-col">
-                  <div className="text-xs font-bold text-dish-green uppercase tracking-widest mb-1">
+                  <div className="inline-flex items-center px-2.5 py-1 rounded-md bg-dish-green/10 text-dish-green text-[10px] font-extrabold uppercase tracking-widest w-fit mb-3">
                     {item.restaurantChain}
                   </div>
-                  <h3 className="font-bold text-lg mb-2 line-clamp-2" title={item.title}>
+                  <h3 className="font-bold text-lg mb-2 line-clamp-2 leading-snug" title={item.title}>
                     {item.title}
                   </h3>
                   
-                  {item.readableServingSize && (
-                    <div className="mt-auto pt-4 text-sm text-foreground/60">
-                      Serving size: {item.readableServingSize}
-                    </div>
-                  )}
+                  <div className="mt-auto pt-4 flex items-center justify-between border-t border-border">
+                    <span className="text-sm text-foreground/60 font-medium flex items-center gap-2">
+                      🍽️ {item.readableServingSize || '1 serving'}
+                    </span>
+                  </div>
                 </div>
               </div>
             ))}
