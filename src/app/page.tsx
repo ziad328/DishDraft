@@ -11,7 +11,13 @@ export default function Home() {
         <div className="text-2xl font-bold tracking-tighter text-foreground">
           Dish<span className="text-dish-green-light">Draft</span>
         </div>
-        <div className="flex gap-6 items-center">
+        <div className="flex gap-6 items-center flex-wrap justify-end">
+          <Link href="/grocery" className="font-medium text-foreground/80 hover:text-dish-green transition-colors text-sm">
+            Grocery
+          </Link>
+          <Link href="/restaurants" className="font-medium text-foreground/80 hover:text-dish-green transition-colors text-sm">
+            Restaurants
+          </Link>
           <Link href="/meal-planner" className="font-medium text-foreground/80 hover:text-dish-green transition-colors text-sm">
             Meal Planner
           </Link>
