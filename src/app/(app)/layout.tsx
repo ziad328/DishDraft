@@ -1,4 +1,4 @@
-import AppShell from "@/components/layout/AppShell";
+import TopNavBar from "@/components/layout/TopNavBar";
 
 export default function AppLayout({
   children,
@@ -6,8 +6,12 @@ export default function AppLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <AppShell>
-      {children}
-    </AppShell>
+    <>
+      <TopNavBar />
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 md:px-12 pt-24 pb-12">
+        {children}
+      </main>
+    </>
   );
 }
+

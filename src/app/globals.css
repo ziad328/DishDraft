@@ -1,31 +1,218 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f8fafc; /* Very light slate/gray for bento contrast */
-  --foreground: #022c22; /* Very dark green for text */
-  
-  /* Brand Colors */
-  --dish-green: #004D40;
-  --dish-green-light: #047857;
-  --dish-white: #ffffff;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  
-  --color-dish-green: var(--dish-green);
-  --color-dish-green-light: var(--dish-green-light);
-  --color-dish-white: var(--dish-white);
+  /* ── Font stack ── */
+  --font-sans:         var(--font-manrope);
+  --font-mono:         var(--font-jetbrains-mono);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* ── Semantic color aliases ── */
+  --color-background:                    var(--color-bg);
+  --color-foreground:                    var(--color-on-bg);
+
+  --color-surface:                       var(--color-surface-token);
+  --color-surface-dim:                   var(--color-surface-dim-token);
+  --color-surface-bright:                var(--color-surface-bright-token);
+  --color-surface-variant:               var(--color-surface-variant-token);
+  --color-surface-container-lowest:      var(--color-surface-container-lowest-token);
+  --color-surface-container-low:         var(--color-surface-container-low-token);
+  --color-surface-container:             var(--color-surface-container-token);
+  --color-surface-container-high:        var(--color-surface-container-high-token);
+  --color-surface-container-highest:     var(--color-surface-container-highest-token);
+
+  --color-primary:                       var(--color-primary-token);
+  --color-on-primary:                    var(--color-on-primary-token);
+  --color-primary-container:             var(--color-primary-container-token);
+  --color-on-primary-container:          var(--color-on-primary-container-token);
+  --color-primary-fixed:                 var(--color-primary-fixed-token);
+  --color-primary-fixed-dim:             var(--color-primary-fixed-dim-token);
+
+  --color-secondary:                     var(--color-secondary-token);
+  --color-on-secondary:                  var(--color-on-secondary-token);
+  --color-secondary-container:           var(--color-secondary-container-token);
+  --color-on-secondary-container:        var(--color-on-secondary-container-token);
+  --color-secondary-fixed:               var(--color-secondary-fixed-token);
+  --color-secondary-fixed-dim:           var(--color-secondary-fixed-dim-token);
+
+  --color-tertiary:                      var(--color-tertiary-token);
+  --color-on-tertiary:                   var(--color-on-tertiary-token);
+  --color-tertiary-container:            var(--color-tertiary-container-token);
+  --color-on-tertiary-container:         var(--color-on-tertiary-container-token);
+  --color-tertiary-fixed:                var(--color-tertiary-fixed-token);
+  --color-tertiary-fixed-dim:            var(--color-tertiary-fixed-dim-token);
+
+  --color-on-surface:                    var(--color-on-surface-token);
+  --color-on-surface-variant:            var(--color-on-surface-variant-token);
+  --color-on-background:                 var(--color-on-bg);
+
+  --color-outline:                       var(--color-outline-token);
+  --color-outline-variant:               var(--color-outline-variant-token);
+
+  --color-error:                         var(--color-error-token);
+  --color-on-error:                      var(--color-on-error-token);
+  --color-error-container:               var(--color-error-container-token);
+  --color-on-error-container:            var(--color-on-error-container-token);
+
+  --color-inverse-surface:               var(--color-inverse-surface-token);
+  --color-inverse-on-surface:            var(--color-inverse-on-surface-token);
+  --color-inverse-primary:               var(--color-inverse-primary-token);
+
+  /* ── Radius ── */
+  --radius-sm:   0.5rem;    /* 8px  */
+  --radius-md:   0.75rem;   /* 12px */
+  --radius-lg:   1.5rem;    /* 24px — bento cards */
+  --radius-full: 9999px;
 }
 
+/* ══════════════════════════════════════════
+   LIGHT THEME
+══════════════════════════════════════════ */
+:root {
+  --color-bg:                                  #f0fcf9;
+  --color-on-bg:                               #131d1c;
+
+  --color-surface-token:                       #f0fcf9;
+  --color-surface-dim-token:                   #d1dcda;
+  --color-surface-bright-token:                #f0fcf9;
+  --color-surface-variant-token:               #d9e5e2;
+  --color-surface-container-lowest-token:      #ffffff;
+  --color-surface-container-low-token:         #eaf6f3;
+  --color-surface-container-token:             #e5f0ed;
+  --color-surface-container-high-token:        #dfebe8;
+  --color-surface-container-highest-token:     #d9e5e2;
+
+  --color-primary-token:                       #01261f;
+  --color-on-primary-token:                    #ffffff;
+  --color-primary-container-token:             #1a3c34;
+  --color-on-primary-container-token:          #83a69c;
+  --color-primary-fixed-token:                 #c5eadf;
+  --color-primary-fixed-dim-token:             #aacec3;
+
+  --color-secondary-token:                     #4e635e;
+  --color-on-secondary-token:                  #ffffff;
+  --color-secondary-container-token:           #d0e7e1;
+  --color-on-secondary-container-token:        #0a1f1b;
+  --color-secondary-fixed-token:               #d0e7e1;
+  --color-secondary-fixed-dim-token:           #b3d0c9;
+
+  --color-tertiary-token:                      #476359;
+  --color-on-tertiary-token:                   #ffffff;
+  --color-tertiary-container-token:            #c8e8de;
+  --color-on-tertiary-container-token:         #002018;
+  --color-tertiary-fixed-token:                #bcedda;
+  --color-tertiary-fixed-dim-token:            #a1d1bf;
+
+  --color-on-surface-token:                    #131d1c;
+  --color-on-surface-variant-token:            #414846;
+
+  --color-outline-token:                       #717976;
+  --color-outline-variant-token:               #c1c8c4;
+
+  --color-error-token:                         #ba1a1a;
+  --color-on-error-token:                      #ffffff;
+  --color-error-container-token:               #ffdad6;
+  --color-on-error-container-token:            #93000a;
+
+  --color-inverse-surface-token:               #2d3130;
+  --color-inverse-on-surface-token:            #edf2f0;
+  --color-inverse-primary-token:               #8acfc4;
+}
+
+/* ══════════════════════════════════════════
+   DARK THEME — exact Stitch dark tokens
+══════════════════════════════════════════ */
+.dark {
+  --color-bg:                                  #121414;
+  --color-on-bg:                               #e2e2e2;
+
+  --color-surface-token:                       #121414;
+  --color-surface-dim-token:                   #121414;
+  --color-surface-bright-token:                #383939;
+  --color-surface-variant-token:               #333535;
+  --color-surface-container-lowest-token:      #0d0f0f;
+  --color-surface-container-low-token:         #1a1c1c;
+  --color-surface-container-token:             #1e2020;
+  --color-surface-container-high-token:        #282a2a;
+  --color-surface-container-highest-token:     #333535;
+
+  --color-primary-token:                       #aacec3;
+  --color-on-primary-token:                    #14362e;
+  --color-primary-container-token:             #1a3c34;
+  --color-on-primary-container-token:          #83a69c;
+  --color-primary-fixed-token:                 #c5eadf;
+  --color-primary-fixed-dim-token:             #aacec3;
+
+  --color-secondary-token:                     #a1d0c1;
+  --color-on-secondary-token:                  #04372d;
+  --color-secondary-container-token:           #235145;
+  --color-on-secondary-container-token:        #93c2b3;
+  --color-secondary-fixed-token:               #bceddd;
+  --color-secondary-fixed-dim-token:           #a1d0c1;
+
+  --color-tertiary-token:                      #a1d1bf;
+  --color-on-tertiary-token:                   #04382b;
+  --color-tertiary-container-token:            #0d3e31;
+  --color-on-tertiary-container-token:         #7ba998;
+  --color-tertiary-fixed-token:                #bcedda;
+  --color-tertiary-fixed-dim-token:            #a1d1bf;
+
+  --color-on-surface-token:                    #e2e2e2;
+  --color-on-surface-variant-token:            #c1c8c4;
+
+  --color-outline-token:                       #8b928f;
+  --color-outline-variant-token:               #414846;
+
+  --color-error-token:                         #ffb4ab;
+  --color-on-error-token:                      #690005;
+  --color-error-container-token:               #93000a;
+  --color-on-error-container-token:            #ffdad6;
+
+  --color-inverse-surface-token:               #e2e2e2;
+  --color-inverse-on-surface-token:            #2f3131;
+  --color-inverse-primary-token:               #43655c;
+}
+
+/* ══════════════════════════════════════════
+   BASE STYLES
+══════════════════════════════════════════ */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-on-bg);
+  font-family: var(--font-sans), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Stitch "ambient shadow" utility */
+.ambient-shadow {
+  box-shadow: 0px 4px 20px rgba(26, 60, 52, 0.05);
+}
+.dark .ambient-shadow {
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Stitch "glow-hover" utility */
+.glow-hover:hover {
+  box-shadow: 0 0 20px rgba(26, 60, 52, 0.4);
+  border-color: rgba(170, 206, 195, 0.3);
+}
+
+/* Stitch "glass-panel" utility */
+.glass-panel {
+  background: rgba(28, 31, 31, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Stitch dark "bento-card" utility */
+.bento-card-dark {
+  background-color: #1C1F1F;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 32px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-outline-variant-token); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-outline-token); }

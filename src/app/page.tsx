@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { CanvasWrapper } from '@/components/3d/CanvasWrapper';
+import { Hero3D } from '@/components/3d/Hero3D';
 import Link from 'next/link';
 
 export default function Home() {
@@ -9,13 +9,13 @@ export default function Home() {
       {/* Navigation (Placeholder) */}
       <nav className="absolute top-0 left-0 w-full p-6 flex justify-between items-center z-50">
         <div className="text-2xl font-bold tracking-tighter text-foreground">
-          Dish<span className="text-dish-green-light">Draft</span>
+          Dish<span className="text-primary">Draft</span>
         </div>
         <div className="flex gap-6 items-center flex-wrap justify-end">
-          <Link href="/dashboard" className="font-medium text-foreground hover:text-dish-green transition-colors">
+          <Link href="/dashboard" className="font-medium text-foreground hover:text-primary transition-colors">
             Dashboard
           </Link>
-          <button className="px-5 py-2 font-medium bg-dish-green text-white rounded-full hover:bg-dish-green-light transition-colors shadow-sm">
+          <button className="px-5 py-2 font-medium bg-primary text-surface rounded-full hover:bg-primary/90 transition-colors shadow-sm">
             Get Started
           </button>
         </div>
@@ -28,7 +28,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-background/60 backdrop-blur-[2px] -z-10 rounded-3xl -mx-4 lg:hidden pointer-events-none"></div>
           <h1 className="text-5xl lg:text-7xl font-extrabold text-foreground leading-tight tracking-tight mb-6">
             Master Your <br />
-            <span className="text-dish-green-light">Pantry.</span>
+            <span className="text-primary">Pantry.</span>
           </h1>
           <p className="text-lg lg:text-xl text-foreground opacity-80 mb-10 max-w-lg mx-auto lg:mx-0 leading-relaxed">
             Discover recipes, track nutrition, and plan meals automatically based on what you already have in your kitchen.
@@ -36,7 +36,7 @@ export default function Home() {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
             <Link href="/dashboard">
-              <button className="px-8 py-4 bg-dish-green text-white font-semibold rounded-full hover:bg-dish-green-light transition-all shadow-md hover:shadow-lg transform hover:-translate-y-1">
+              <button className="px-8 py-4 bg-primary text-surface font-semibold rounded-full hover:bg-primary/90 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-1">
                 Start Cooking Now
               </button>
             </Link>
@@ -46,14 +46,14 @@ export default function Home() {
         {/* Right 3D Canvas */}
         <div className="w-full lg:w-1/2 h-[50vh] lg:h-full relative mt-12 lg:mt-0">
           <div className="absolute inset-0 pointer-events-none bg-linear-to-r from-background to-transparent w-32 z-10 hidden lg:block" />
-          <CanvasWrapper />
+          <Hero3D />
         </div>
 
       </div>
 
       {/* Decorative background blobs */}
-      <div className="absolute top-[-10%] right-[-5%] w-96 h-96 bg-dish-green-light rounded-full mix-blend-multiply filter blur-[100px] opacity-20 pointer-events-none"></div>
-      <div className="absolute bottom-[-10%] left-[-5%] w-96 h-96 bg-dish-green rounded-full mix-blend-multiply filter blur-[100px] opacity-10 pointer-events-none"></div>
+      <div className="absolute top-[-10%] right-[-5%] w-96 h-96 bg-primary rounded-full mix-blend-multiply filter blur-[100px] opacity-20 pointer-events-none"></div>
+      <div className="absolute bottom-[-10%] left-[-5%] w-96 h-96 bg-primary rounded-full mix-blend-multiply filter blur-[100px] opacity-10 pointer-events-none"></div>
 
     </main>
   );
